@@ -1,0 +1,38 @@
+*  Arquitectura de Aplicaciones - DDD Diseño Guiado por Dominios
+DDD no define implementaciones, define conceptos y ‘reglas de implementación’. Por tanto es independiente de cualquier framework y lenguaje, pero si tiene un enfoque orientado a los microservicios.
+** Entities - Entidades
+Son objetos del modelo que se caracterizan por tener identidad en el sistema.
+Deben poder ser distinguidas de otros objetos aunque tengan los mismos atributos.
+Tienen que poder ser consideradas iguales a otros objetos aún cuando sus atributos difieren.
+
+La identidad tiene que ser declarada de tal manera que podemos rastrear la entidad de manera eficaz. Los atributos, responsabilidades y relaciones deben ser definidas en relación a la identidad que representa la entidad más que en los atributos que la componen.
+
+** Value objects - Obejtos de valor
+Al contrario que las entidades los obejtos de valor representan conceptos que no tienen identidad. Simplemente describen características. Por lo tanto solo nos interesan sus atributos.
+Los value object representan elementos del modelo que se describen por el QUÉ son, y no por QUIÉN o CUÁL son.
+
+** Services - Servicios
+Los servicios representan operaciones, acciones o actividades que no pertenecen conceptualmente a ningún objeto de dominio concreto. Los servicios no tienen ni estado propio ni un significado más allá que la acción que los definen.
+
+*** Un servicio debe de cumplir tres características principales:
+
+1. La operación que lo define está relacionada con un concepto de dominio, pero no es natural modelarlo como una entidad o un value object.
+2. Su interfaz se especifica usando otros elementos del modelo de dominio.
+3. La operación no tiene estado, por lo que cualquier cliente podría usar cualquier instancia del servicio sin tener en cuenta las operaciones que se han realizado con anterioridad en esa instancia.
+
+** Layered architecture - Arquitectura en capas
+Un sistema software está compuesto por muchas partes, de las cuales, la parte que resuelve problemas para el dominio es una porción pequeña, aunque su importancia es desproporcionada a su tamaño.
+
+Podemos utilizar cualquiera de las muchas arquitecturas que existen para aislar las distintas partes del sistema, pero la opción que elijamos debería dividir nuestro sistema en al menos cuatro capas: presentación, aplicación, dominio e infraestructura.
+
+*** Presentation - Presentación
+Capa responsable de mostrar la información al usuario e interpretar los eventos de entrada del usuario. Cabe destacar que el usuario puede ser un ser humano u otro sistema que se comunica con el nuestro.
+
+*** Application - Aplicación
+Capa que declara las funcionalidades que el software tiene que llevar a cabo y orquesta los objetos de dominio para resolver los distintos problemas. Esta capa no contiene reglas de negocio o conocimiento, solamente coordina y delega el trabajo a la colaboración de los objetos de dominio que se encuentran en la la siguiente capa.
+
+*** Domain - Dominio
+Capa donde se encuentran los conceptos del dominio y las reglas de negocio. Es la capa más importante del sistema y es la que realmente aporta valor y resuelve los problemas para los que un determinado software es creado.
+
+*** Infrastructure - Infraestructura
+Capa que provee las implementaciones que apoyan a las capas definidas anteriormente. Aquí se encapsulan la mayoría de las decisiones tecnológicas adoptadas para un sistema, por ejemplo: el envío del email de confirmación tras un pago, persistencia para el dominio, comunicación con otros sistemas, etc…
